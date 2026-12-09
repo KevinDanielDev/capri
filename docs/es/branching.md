@@ -57,6 +57,8 @@ Esto es distinto del bootstrap inicial, que fue la única excepción de push dir
 
 ## Releases
 
+[Consulta la guía detallada de versionado y releases](releases.md).
+
 1. Crea una rama `release/<version>` desde `develop`.
 2. Valida la versión del workspace, la documentación, las notas del release y todos los checks obligatorios de CI.
 3. Abre un pull request desde la rama de release hacia `main`.
