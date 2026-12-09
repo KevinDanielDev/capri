@@ -1,0 +1,78 @@
+name: Feature request
+description: Propose a focused improvement for CAPRI.
+title: "[Feature]: "
+labels:
+  - enhancement
+  - "status: needs discussion"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature proposals should describe a focused need and remain consistent with CAPRI's Linux-first, local-first direction.
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What user or maintainer objective would this feature satisfy?
+      placeholder: Describe the desired outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What problem or use case motivates this request?
+      placeholder: Explain the problem and who it affects.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What should be included, and what should remain out of scope?
+      placeholder: Define a focused first increment.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: What observable conditions would confirm that the feature is complete?
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment or affected context
+      description: Include the Linux distribution, Rust toolchain, CAPRI version, or explain why this is not applicable.
+      placeholder: |
+        - OS and version:
+        - Rust toolchain:
+        - CAPRI commit or version:
+        - Applicability:
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What alternatives or workarounds have you considered?
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add design notes, references, or examples.
+    validations:
+      required: false
