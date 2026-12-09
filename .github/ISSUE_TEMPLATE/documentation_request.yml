@@ -1,0 +1,95 @@
+name: Documentation request
+description: Report missing, inaccurate, or unclear CAPRI documentation.
+title: "[Docs]: "
+labels:
+  - documentation
+  - "area: documentation"
+  - "status: triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Documentation is maintained in English and Spanish where applicable. Please identify which language or languages are affected.
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What should the documentation help a reader understand or do?
+      placeholder: Describe the desired documentation outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What is missing, inaccurate, outdated, or unclear?
+      placeholder: Explain the documentation problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Which document, section, language, or documentation area is affected?
+      placeholder: Identify the relevant file or documentation area.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: What conditions would confirm that the documentation is complete?
+      placeholder: |
+        - [ ] English documentation updated where applicable.
+        - [ ] Spanish documentation updated where applicable.
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment or affected context
+      description: Include the reader, Linux distribution, Rust toolchain, CAPRI version, or explain why this is not applicable.
+      placeholder: |
+        - Audience or workflow:
+        - OS and version:
+        - Rust toolchain:
+        - CAPRI commit or version:
+        - Applicability:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: languages
+    attributes:
+      label: Affected language coverage
+      description: Which documentation language coverage is affected?
+      options:
+        - English and Spanish
+        - English only
+        - Spanish only
+        - Other documentation language
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Documentation location
+      description: Provide a repository path or URL when available.
+      placeholder: docs/en/... or docs/es/...
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add proposed wording, references, or examples.
+    validations:
+      required: false

@@ -1,0 +1,93 @@
+name: Bug report
+description: Report a reproducible problem in the CAPRI repository.
+title: "[Bug]: "
+labels:
+  - bug
+  - "status: triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Please provide enough detail to reproduce it.
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What behavior should CAPRI provide?
+      placeholder: Describe the expected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What happened, and why is it a problem?
+      placeholder: Describe the observed behavior and relevant context.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Which commands, crates, files, or workflows are affected?
+      placeholder: Identify the smallest affected area.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: What conditions would confirm that the issue is resolved?
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest reproducible sequence, commands, or example.
+      placeholder: |
+        1. Run ...
+        2. Configure ...
+        3. Observe ...
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the Linux distribution, kernel, Rust toolchain, and CAPRI commit or version.
+      placeholder: |
+        - OS and version:
+        - Kernel:
+        - Rust toolchain:
+        - CAPRI commit or version:
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation and logs
+      description: Include relevant validation results or sanitized logs. Do not disclose secrets.
+      placeholder: Paste relevant output here.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add screenshots, links, or other information that may help.
+    validations:
+      required: false
