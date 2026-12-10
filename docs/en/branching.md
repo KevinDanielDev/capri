@@ -6,10 +6,10 @@ CAPRI uses a Git Flow-inspired process. The repository keeps `main` stable and u
 
 ## Permanent branches
 
-| Branch | Purpose | Normal source of changes |
-| --- | --- | --- |
-| `main` | Stable, published versions and approved emergency fixes | Foundation, release, and hotfix pull requests |
-| `develop` | Continuous integration and ongoing development | Feature, bugfix, documentation, refactor, maintenance, and CI pull requests |
+| Branch    | Purpose                                                 | Normal source of changes                                                    |
+| --------- | ------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `main`    | Stable, published versions and approved emergency fixes | Foundation, release, and hotfix pull requests                               |
+| `develop` | Continuous integration and ongoing development          | Feature, bugfix, documentation, refactor, maintenance, and CI pull requests |
 
 All normal changes must use pull requests. The initial workspace bootstrap was the only authorized direct exception for `main`. Shared branch history must not be force-pushed or rewritten.
 
