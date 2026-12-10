@@ -16,7 +16,7 @@ AGENTS.md establishes behavioral instructions for automated agents. It does not 
 Repository validation uses the versioned Node.js and npm development toolchain declared in `package.json`, `package-lock.json`, and `.node-version`. From a clean clone, install the exact development tools with:
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 ```
 
 Use these canonical commands:
@@ -71,5 +71,12 @@ An implementation issue is complete only after the implementation has been revie
 An administrative issue is complete only after the authorized changes have been applied, the resulting state verified, and its acceptance criteria satisfied.
 
 Issue closure requires explicit maintainer authorization.
+
+Before closing any issue as completed:
+
+- Verify its acceptance criteria against the implemented or authorized work.
+- Mark the checkboxes for criteria that are satisfied.
+- Do not close an issue with unexplained pending criteria.
+- Obtain explicit maintainer authorization to close the issue.
 
 After each issue, wait for explicit instructions before continuing.
