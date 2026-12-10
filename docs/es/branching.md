@@ -6,10 +6,10 @@ CAPRI utiliza un proceso inspirado en Git Flow. El repositorio mantiene `main` e
 
 ## Ramas permanentes
 
-| Rama | Propósito | Fuente normal de cambios |
-| --- | --- | --- |
-| `main` | Versiones estables publicadas y correcciones de emergencia aprobadas | Pull requests de integración fundacional, releases y hotfixes |
-| `develop` | Integración continua y desarrollo en curso | Pull requests de funcionalidades, correcciones, documentación, refactors, mantenimiento y CI |
+| Rama      | Propósito                                                            | Fuente normal de cambios                                                                     |
+| --------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `main`    | Versiones estables publicadas y correcciones de emergencia aprobadas | Pull requests de integración fundacional, releases y hotfixes                                |
+| `develop` | Integración continua y desarrollo en curso                           | Pull requests de funcionalidades, correcciones, documentación, refactors, mantenimiento y CI |
 
 Todos los cambios normales deben utilizar pull requests. El bootstrap inicial del workspace fue la única excepción autorizada de push directo a `main`. No se permite realizar force push ni reescribir el historial compartido.
 
@@ -17,16 +17,16 @@ Todos los cambios normales deben utilizar pull requests. El bootstrap inicial de
 
 Crea las ramas temporales desde la rama que recibirá el trabajo. Utiliza uno de estos prefijos:
 
-| Prefijo | Uso |
-| --- | --- |
-| `feature/` | Una nueva capacidad para usuarios o mantenedores |
-| `bugfix/` | Corrección de un defecto que no pertenece a un release |
-| `hotfix/` | Corrección urgente basada en `main` |
-| `docs/` | Trabajo exclusivo de documentación |
+| Prefijo     | Uso                                                               |
+| ----------- | ----------------------------------------------------------------- |
+| `feature/`  | Una nueva capacidad para usuarios o mantenedores                  |
+| `bugfix/`   | Corrección de un defecto que no pertenece a un release            |
+| `hotfix/`   | Corrección urgente basada en `main`                               |
+| `docs/`     | Trabajo exclusivo de documentación                                |
 | `refactor/` | Reestructuración interna sin cambio intencional de comportamiento |
-| `chore/` | Trabajo de mantenimiento o del repositorio |
-| `ci/` | Integración continua o automatización |
-| `release/` | Preparación de un release estable |
+| `chore/`    | Trabajo de mantenimiento o del repositorio                        |
+| `ci/`       | Integración continua o automatización                             |
+| `release/`  | Preparación de un release estable                                 |
 
 Utiliza un nombre breve en inglés que identifique el issue o el propósito, por ejemplo `docs/issue-4-pull-request-workflow`.
 

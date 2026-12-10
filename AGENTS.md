@@ -11,6 +11,25 @@ These instructions apply to Codex and other automated agents working in CAPRI.
 
 AGENTS.md establishes behavioral instructions for automated agents. It does not replace the repository's technical protections, GitHub rules, required checks, permissions, or maintainer decisions.
 
+## Official validation commands
+
+Repository validation uses the versioned Node.js and npm development toolchain declared in `package.json`, `package-lock.json`, and `.node-version`. From a clean clone, install the exact development tools with:
+
+```bash
+npm ci
+```
+
+Use these canonical commands:
+
+```bash
+npm run validate
+npm run format:write
+```
+
+`npm run validate` checks repository formatting and Markdown without modifying files. `npm run format:write` is the explicit local correction command. Prettier covers supported repository configuration files, including YAML. Dedicated semantic validation for GitHub Actions with actionlint is currently out of scope, so workflow semantics remain a known validation limitation. The development tooling is not a CAPRI runtime dependency.
+
+Do not use floating tool versions, globally required installations, temporary configuration files, or paths under `/tmp` as official repository validation commands. Configuration and tool versions must remain versioned in the repository. The `MD013` Markdownlint exception is intentional and documented in `.markdownlint-cli2.jsonc`.
+
 ## Issue types
 
 An implementation issue changes repository files, workflows, documentation, or product code within its approved scope. An administrative issue changes GitHub metadata or settings, such as labels, milestones, repository options, or security configuration.

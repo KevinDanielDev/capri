@@ -22,3 +22,14 @@ updates:
       - "area: dependencies"
     commit-message:
       prefix: "chore(deps)"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    target-branch: "develop"
+    labels:
+      - "type: maintenance"
+      - "area: dependencies"
+    commit-message:
+      prefix: "chore(deps)"
