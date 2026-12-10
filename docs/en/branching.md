@@ -57,6 +57,8 @@ This is distinct from the initial bootstrap, which was the only direct push exce
 
 ## Releases
 
+[See the detailed versioning and release strategy](releases.md).
+
 1. Create a `release/<version>` branch from `develop`.
 2. Validate the workspace version, documentation, release notes, and all required CI checks.
 3. Open a pull request from the release branch to `main`.
