@@ -166,7 +166,7 @@ English is the primary project language and Spanish is the secondary documentati
 
 ## Contributing
 
-Detailed contribution guidance is being established separately. Until then, use the repository workflow documented in [Branching and pull requests](docs/en/branching.md), associate work with an issue, and keep changes focused on the approved scope.
+Read the [contribution guide](CONTRIBUTING.md) before starting work. It explains how to select and discuss an issue, fork and synchronize the repository, create a work branch, run the required validations, and submit a pull request to `develop`. It also links to the detailed [branching](docs/en/branching.md), [development](docs/en/development.md), [governance](docs/en/governance.md), and [security](SECURITY.md) guidance.
 
 ## Community
 

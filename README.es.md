@@ -166,7 +166,7 @@ El inglés es el idioma principal del proyecto y el español es el idioma secund
 
 ## Contribuir
 
-La guía detallada para contribuidores se está estableciendo por separado. Mientras tanto, utiliza el flujo del repositorio documentado en [Ramas y pull requests](docs/es/branching.md), asocia el trabajo con un issue y mantén los cambios limitados al alcance aprobado.
+Lee la [guía de contribución](docs/es/contributing.md) antes de comenzar el trabajo. Explica cómo seleccionar y discutir un issue, crear un fork y sincronizar el repositorio, crear una rama de trabajo, ejecutar las validaciones obligatorias y enviar un pull request hacia `develop`. También enlaza las guías detalladas de [branching](docs/es/branching.md), [desarrollo](docs/es/development.md), [gobernanza](docs/es/governance.md) y [seguridad](docs/es/security.md).
 
 ## Comunidad
 
