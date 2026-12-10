@@ -169,6 +169,10 @@ Keep changes focused, reviewable, and consistent with the current architecture
 and repository policies. Do not introduce product capabilities, dependencies,
 security settings, or architectural decisions outside the issue scope.
 
+Contributors and maintainers must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Report conduct concerns confidentially through the channel described there. Do
+not publish confidential conduct reports in public Issues or Discussions.
+
 Report vulnerabilities through the [security policy](SECURITY.md) and GitHub
 Private Vulnerability Reporting. Do not publish vulnerability details in
 public Issues or Discussions. For project questions and proposals, use the

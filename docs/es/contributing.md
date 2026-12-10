@@ -177,6 +177,11 @@ actual y las políticas del repositorio. No introduzcas funcionalidades del
 producto, dependencias, configuraciones de seguridad ni decisiones
 arquitectónicas fuera del alcance del issue.
 
+Los contribuidores y mantenedores deben seguir el [Código de Conducta](code-of-conduct.md).
+Reporta las preocupaciones relacionadas con la conducta de forma confidencial
+mediante el canal descrito allí. No publiques reportes confidenciales de
+conducta en Issues o Discussions públicas.
+
 Reporta las vulnerabilidades mediante la [política de seguridad](../../SECURITY.md)
 y GitHub Private Vulnerability Reporting. No publiques detalles de
 vulnerabilidades en Issues o Discussions públicas. Para preguntas y propuestas
