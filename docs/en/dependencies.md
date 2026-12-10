@@ -2,7 +2,7 @@
 
 [Español](../es/dependencies.md) | English
 
-CAPRI uses Dependabot to propose ordinary dependency updates for the Cargo workspace and GitHub Actions. The update configuration is intentionally separate from release and security-response authority.
+CAPRI uses Dependabot to propose ordinary dependency updates for the Cargo workspace, GitHub Actions, and Node.js development tooling. The update configuration is intentionally separate from release and security-response authority. Node.js and npm are repository-development tools only; they are not CAPRI build, runtime, or distribution dependencies.
 
 ## Configuration location and current policy
 
@@ -10,8 +10,8 @@ The configuration file is `.github/dependabot.yml`. GitHub reads this file from 
 
 The policy is:
 
-- Monitor the root Cargo workspace and the workflows under `.github/workflows`.
-- Check both ecosystems weekly.
+- Monitor the root Cargo workspace, the workflows under `.github/workflows`, and the root Node.js development manifest.
+- Check all three ecosystems weekly.
 - Open ordinary version-update pull requests against `develop`.
 - Keep Dependabot security updates disabled. The configuration does not opt into security-update pull requests.
 - Keep `cargo audit` as a required Rust CI check.
@@ -21,22 +21,24 @@ The policy is:
 
 ## Ecosystems
 
-The configuration covers two ecosystems:
+The configuration covers three ecosystems:
 
 | Ecosystem        | Directory | Normal update target | Purpose                                           |
 | ---------------- | --------- | -------------------- | ------------------------------------------------- |
 | `cargo`          | `/`       | `develop`            | Monitor the workspace manifests and `Cargo.lock`. |
 | `github-actions` | `/`       | `develop`            | Monitor action references in `.github/workflows`. |
+| `npm`            | `/`       | `develop`            | Monitor development-only Node.js tooling.         |
 
 Dependabot pull requests use the existing English labels `type: maintenance` and `area: dependencies`, and the Conventional Commit prefix `chore(deps)`.
 
 ## Ordinary update workflow
 
-1. Dependabot checks both ecosystems weekly after the configuration is present on `main`.
+1. Dependabot checks all three ecosystems weekly after the configuration is present on `main`.
 2. An ordinary version-update pull request targets `develop`.
 3. The pull request runs the required Rust CI checks, including `audit`.
 4. The maintainer reviews the scope and validation results and merges an ordinary contribution using squash merge.
-5. Release branches and stable releases remain governed by the versioning and release strategy; Dependabot does not create tags or releases.
+5. Development-tooling updates for npm follow the same `develop` review path and must not introduce Node.js runtime dependencies.
+6. Release branches and stable releases remain governed by the versioning and release strategy; Dependabot does not create tags or releases.
 
 Dependabot does not receive authority to merge pull requests, bypass Rulesets, create tags, publish releases, or modify protected branches.
 

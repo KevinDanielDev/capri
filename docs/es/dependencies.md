@@ -2,7 +2,7 @@
 
 [English](../en/dependencies.md) | Español
 
-CAPRI utiliza Dependabot para proponer actualizaciones ordinarias de dependencias del workspace Cargo y de GitHub Actions. La configuración de actualizaciones está separada de la autoridad para publicar releases y responder a vulnerabilidades.
+CAPRI utiliza Dependabot para proponer actualizaciones ordinarias de dependencias del workspace Cargo, GitHub Actions y las herramientas de desarrollo Node.js. La configuración de actualizaciones está separada de la autoridad para publicar releases y responder a vulnerabilidades. Node.js y npm son únicamente herramientas de desarrollo del repositorio; no son dependencias de compilación, ejecución ni distribución de CAPRI.
 
 ## Ubicación de la configuración y política actual
 
@@ -10,8 +10,8 @@ El archivo de configuración es `.github/dependabot.yml`. GitHub lee este archiv
 
 La política es:
 
-- Supervisar el workspace Cargo en la raíz y los workflows bajo `.github/workflows`.
-- Revisar ambos ecosistemas semanalmente.
+- Supervisar el workspace Cargo en la raíz, los workflows bajo `.github/workflows` y el manifiesto de desarrollo Node.js en la raíz.
+- Revisar los tres ecosistemas semanalmente.
 - Abrir los pull requests ordinarios de actualización de versiones hacia `develop`.
 - Mantener deshabilitadas las actualizaciones de seguridad de Dependabot. La configuración no opta por pull requests de actualización de seguridad.
 - Mantener `cargo audit` como check obligatorio de Rust CI.
@@ -21,22 +21,24 @@ La política es:
 
 ## Ecosistemas
 
-La configuración cubre dos ecosistemas:
+La configuración cubre tres ecosistemas:
 
-| Ecosistema       | Directorio | Destino de actualización ordinaria | Propósito                                                    |
-| ---------------- | ---------- | ---------------------------------- | ------------------------------------------------------------ |
-| `cargo`          | `/`        | `develop`                          | Supervisar los manifiestos del workspace y `Cargo.lock`.     |
-| `github-actions` | `/`        | `develop`                          | Supervisar las referencias a actions en `.github/workflows`. |
+| Ecosistema       | Directorio | Destino de actualización ordinaria | Propósito                                                     |
+| ---------------- | ---------- | ---------------------------------- | ------------------------------------------------------------- |
+| `cargo`          | `/`        | `develop`                          | Supervisar los manifiestos del workspace y `Cargo.lock`.      |
+| `github-actions` | `/`        | `develop`                          | Supervisar las referencias a actions en `.github/workflows`.  |
+| `npm`            | `/`        | `develop`                          | Supervisar las herramientas Node.js exclusivas de desarrollo. |
 
 Los pull requests de Dependabot utilizan los labels ingleses existentes `type: maintenance` y `area: dependencies`, y el prefijo de Conventional Commits `chore(deps)`.
 
 ## Flujo de actualizaciones ordinarias
 
-1. Dependabot revisa ambos ecosistemas semanalmente después de que la configuración esté presente en `main`.
+1. Dependabot revisa los tres ecosistemas semanalmente después de que la configuración esté presente en `main`.
 2. Un pull request ordinario de actualización de versiones apunta a `develop`.
 3. El pull request ejecuta los checks obligatorios de Rust CI, incluido `audit`.
 4. El mantenedor revisa el alcance y los resultados de validación e integra una contribución ordinaria mediante squash merge.
-5. Las ramas de release y los releases estables continúan regidos por la estrategia de versionado y releases; Dependabot no crea tags ni releases.
+5. Las actualizaciones de herramientas de desarrollo npm siguen el mismo flujo de revisión hacia `develop` y no deben introducir dependencias Node.js de ejecución.
+6. Las ramas de release y los releases estables continúan regidos por la estrategia de versionado y releases; Dependabot no crea tags ni releases.
 
 Dependabot no recibe autoridad para fusionar pull requests, eludir Rulesets, crear tags, publicar releases ni modificar ramas protegidas.
 
