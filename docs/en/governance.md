@@ -16,14 +16,23 @@ Normal development targets `develop` through pull requests. `main` is reserved f
 
 Automated agents and contributors must work within an approved issue scope, preserve the repository's validation requirements, and respect the maintainer's merge authority.
 
-## Communication channels
+## Communication and support channels
 
-Use [GitHub Issues](https://github.com/KevinDanielDev/capri/issues) for project work, defects, and documentation requests. Use [GitHub Discussions](https://github.com/KevinDanielDev/capri/discussions) for questions and project conversation.
+Use [GitHub Issues](https://github.com/KevinDanielDev/capri/issues) for defects,
+proposals, planned work, and documentation requests. Use [GitHub
+Discussions](https://github.com/KevinDanielDev/capri/discussions) for questions,
+community conversations, and community proposals.
+
+Report security vulnerabilities through [GitHub Private Vulnerability
+Reporting](../../SECURITY.md). Report confidential conduct concerns exclusively
+through [capri.opensource@gmail.com](mailto:capri.opensource@gmail.com), as
+described in the [Code of Conduct](../../CODE_OF_CONDUCT.md). Do not publish
+security or confidential conduct reports in public Issues or Discussions.
 
 These channels do not create a guaranteed support response time, service-level commitment, funding arrangement, or promise that every contribution will be accepted.
 
 ## Security and conduct
 
-Security vulnerabilities must follow the [security policy](../../SECURITY.md) and must not be disclosed through public Issues or Discussions. Conduct reporting will follow the project's Code of Conduct process when that policy is available.
-
-Detailed contribution, conduct, and support policies are being established in their respective repository issues.
+Security and conduct reports follow separate policies. The [security
+policy](../../SECURITY.md) covers vulnerabilities, while the [Code of
+Conduct](../../CODE_OF_CONDUCT.md) covers confidential conduct concerns.

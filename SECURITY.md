@@ -20,4 +20,4 @@ Please allow the maintainer to investigate and coordinate a fix before making te
 
 ## Security reports and conduct reports
 
-Security reports concern vulnerabilities in CAPRI or this repository and must use Private Vulnerability Reporting. Conduct concerns are separate from security reports and must not include sensitive vulnerability details in public channels. Conduct concerns will be handled through the project's Code of Conduct process when that policy is published.
+Security reports concern vulnerabilities in CAPRI or this repository and must use Private Vulnerability Reporting. Conduct concerns are separate from security reports and must be reported confidentially through the [Code of Conduct](CODE_OF_CONDUCT.md). Do not publish conduct reports in public Issues or Discussions, and do not include sensitive vulnerability details in conduct reports.

@@ -16,14 +16,26 @@ El desarrollo normal apunta a `develop` mediante pull requests. `main` está res
 
 Los agentes automatizados y los colaboradores deben trabajar dentro del alcance de un issue aprobado, conservar los requisitos de validación del repositorio y respetar la autoridad del mantenedor sobre los merges.
 
-## Canales de comunicación
+## Canales de comunicación y soporte
 
-Utiliza [GitHub Issues](https://github.com/KevinDanielDev/capri/issues) para el trabajo del proyecto, defectos y solicitudes de documentación. Utiliza [GitHub Discussions](https://github.com/KevinDanielDev/capri/discussions) para preguntas y conversaciones sobre el proyecto.
+Utiliza [GitHub Issues](https://github.com/KevinDanielDev/capri/issues) para
+errores, propuestas, trabajo planificado y solicitudes de documentación.
+Utiliza [GitHub Discussions](https://github.com/KevinDanielDev/capri/discussions)
+para preguntas, conversaciones y propuestas de la comunidad.
+
+Reporta las vulnerabilidades de seguridad mediante [GitHub Private Vulnerability
+Reporting](../../SECURITY.md). Reporta exclusivamente las preocupaciones
+confidenciales de conducta mediante
+[capri.opensource@gmail.com](mailto:capri.opensource@gmail.com), como se
+describe en el [Código de Conducta](code-of-conduct.md). No publiques reportes
+de seguridad ni reportes confidenciales de conducta en Issues o Discussions
+públicos.
 
 Estos canales no crean un tiempo de respuesta garantizado, un compromiso de nivel de servicio, un acuerdo de financiación ni una promesa de que toda contribución será aceptada.
 
 ## Seguridad y conducta
 
-Las vulnerabilidades de seguridad deben seguir la [política de seguridad](../../SECURITY.md) y no deben divulgarse mediante Issues o Discussions públicos. Los reportes de conducta seguirán el proceso del Código de Conducta del proyecto cuando esa política esté disponible.
-
-Las políticas detalladas de contribución, conducta y soporte se están estableciendo en sus respectivos issues del repositorio.
+Los reportes de seguridad y conducta siguen políticas separadas. La [política
+de seguridad](../../SECURITY.md) cubre las vulnerabilidades, mientras que el
+[Código de Conducta](code-of-conduct.md) cubre las preocupaciones confidenciales
+de conducta.

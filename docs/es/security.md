@@ -20,4 +20,4 @@ Permite que el mantenedor investigue y coordine una corrección antes de hacer p
 
 ## Reportes de seguridad y reportes de conducta
 
-Los reportes de seguridad tratan sobre vulnerabilidades en CAPRI o en este repositorio y deben utilizar Private Vulnerability Reporting. Los reportes de conducta son independientes de los reportes de seguridad y no deben incluir detalles sensibles de vulnerabilidades en canales públicos. Los reportes de conducta se gestionarán mediante el proceso del Código de Conducta del proyecto cuando esa política se publique.
+Los reportes de seguridad tratan sobre vulnerabilidades en CAPRI o en este repositorio y deben utilizar Private Vulnerability Reporting. Los reportes de conducta son independientes de los reportes de seguridad y deben reportarse de forma confidencial mediante el [Código de Conducta](code-of-conduct.md). No publiques reportes de conducta en Issues o Discussions públicos ni incluyas detalles sensibles de vulnerabilidades en reportes de conducta.
