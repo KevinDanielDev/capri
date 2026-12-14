@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/capri-cli", "crates/capri-cognition", "crates/capri-core"]
+members = ["crates/capri-cli", "crates/capri-cognition", "crates/capri-core", "crates/capri-observability"]
 resolver = "3"
 
 [workspace.package]
