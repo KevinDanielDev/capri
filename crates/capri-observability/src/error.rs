@@ -21,6 +21,11 @@ pub struct ObservationIssue {
     source: Option<Box<dyn Error + Send + Sync>>,
 }
 
+#[derive(Debug)]
+pub struct ObservationIssues {
+    errors: Vec<ObservationIssue>,
+}
+
 impl fmt::Display for ObservationIssue {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if let Some(field) = &self.field {
