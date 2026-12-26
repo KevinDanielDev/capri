@@ -77,6 +77,25 @@ impl ObservationIssue {
     }
 }
 
+impl ObservationIssues {
+    pub fn new(error: ObservationIssue) -> Self {
+        let errors: Vec<ObservationIssue> = vec![error];
+        Self { errors }
+    }
+
+    pub fn add(&mut self, error: ObservationIssue) {
+        self.errors.push(error);
+    }
+
+    pub fn errors(&self) -> &[ObservationIssue] {
+        &self.errors
+    }
+
+    pub fn error_count(&self) -> usize {
+        self.errors.len()
+    }
+}
+
 #[cfg(test)]
 mod tests {
 
@@ -195,5 +214,104 @@ mod tests {
             .expect("Expected an underlying IoError");
 
         assert_eq!(io_error.kind(), std::io::ErrorKind::PermissionDenied);
+    }
+
+    #[test]
+    fn creates_collection_with_initial_issue() {
+        let category: ObservationErrorKind = ObservationErrorKind::MissingField;
+        let message: &str = "Missing required field";
+
+        let error: ObservationIssue = ObservationIssue::new(category, message);
+
+        let errors: ObservationIssues = ObservationIssues::new(error);
+        let error_kind: Option<ObservationErrorKind> = errors.errors().first().map(|f| f.kind());
+
+        assert_eq!(errors.error_count(), 1);
+        assert_eq!(error_kind, Some(ObservationErrorKind::MissingField));
+    }
+
+    #[test]
+    fn adds_additional_issue() {
+        let missing_field_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::MissingField, "Missing required field");
+
+        let permission_denied_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::PermissionDenied, "Permission Denied");
+
+        let mut errors: ObservationIssues = ObservationIssues::new(missing_field_error);
+        errors.add(permission_denied_error);
+
+        let missing_field_kind: Option<ObservationErrorKind> =
+            errors.errors().first().map(|f| f.kind());
+        let permission_denied_kind: Option<ObservationErrorKind> =
+            errors.errors().get(1).map(|f| f.kind());
+
+        assert_eq!(errors.error_count(), 2);
+        assert_eq!(missing_field_kind, Some(ObservationErrorKind::MissingField));
+        assert_eq!(
+            permission_denied_kind,
+            Some(ObservationErrorKind::PermissionDenied)
+        );
+    }
+
+    #[test]
+    fn preserves_issue_order() {
+        let missing_field_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::MissingField, "Missing required field");
+
+        let permission_denied_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::PermissionDenied, "Permission Denied");
+
+        let invalid_format_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::InvalidFormat, "Invalid Format")
+                .with_field("u32");
+
+        let mut errors: ObservationIssues = ObservationIssues::new(missing_field_error);
+        errors.add(permission_denied_error);
+        errors.add(invalid_format_error);
+
+        let missing_field_kind: Option<ObservationErrorKind> =
+            errors.errors().first().map(|f| f.kind());
+        let permission_denied_message: Option<&str> = errors.errors().get(1).map(|f| f.message());
+        let invalid_format_field: Option<&str> = errors.errors().get(2).and_then(|f| f.field());
+
+        assert_eq!(errors.error_count(), 3);
+        assert_eq!(missing_field_kind, Some(ObservationErrorKind::MissingField));
+        assert_eq!(permission_denied_message, Some("Permission Denied"));
+        assert_eq!(invalid_format_field, Some("u32"));
+    }
+
+    #[test]
+    fn returns_total_issue_count() {
+        let missing_field_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::MissingField, "Missing required field");
+
+        let permission_denied_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::PermissionDenied, "Permission Denied");
+
+        let invalid_format_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::InvalidFormat, "Invalid Format");
+
+        let mut errors: ObservationIssues = ObservationIssues::new(missing_field_error);
+        assert_eq!(errors.error_count(), 1);
+
+        errors.add(permission_denied_error);
+        assert_eq!(errors.error_count(), 2);
+
+        errors.add(invalid_format_error);
+        assert_eq!(errors.error_count(), 3);
+    }
+
+    #[test]
+    fn allows_immutable_access_to_issues() {
+        let missing_field_error: ObservationIssue =
+            ObservationIssue::new(ObservationErrorKind::MissingField, "Missing required field");
+
+        let errors: ObservationIssues = ObservationIssues::new(missing_field_error);
+        let missing_field_kind: Option<ObservationErrorKind> =
+            errors.errors().first().map(|f| f.kind());
+
+        assert_eq!(errors.error_count(), 1);
+        assert_eq!(missing_field_kind, Some(ObservationErrorKind::MissingField));
     }
 }
